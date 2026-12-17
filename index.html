@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <link rel="stylesheet" href="css/motion.css?v=3">
   <!-- Motor de animaciones: sin defer para que el estado inicial aplique antes del primer pintado -->
   <script src="js/motion.js?v=3"></script>
@@ -426,49 +426,30 @@
       </div>
     </section>
 
-    <!-- ============ TESTIMONIO ============ -->
-    <section class="section section--quote" aria-label="Opinión de clientes">
-      <div class="container quote-row">
-        <div class="seal" data-reveal="scale">
-          <svg role="img" aria-label="Sello: tu aroma, tu esencia, tu sello" viewBox="0 0 200 200">
-            <defs><path id="sello" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
-            <text fill="#C3A26D" font-size="12.5" letter-spacing="4.2" font-family="Jost, sans-serif"><textPath href="#sello">TU AROMA · TU ESENCIA · TU SELLO · SOLMONT ·</textPath></text>
-          </svg>
-          <div class="seal__core"><img src="assets/img/logo/solmont-monogram.svg" alt="Monograma de Solmont Fragancias" loading="lazy"></div>
-        </div>
-        <figure class="quote">
-          <svg class="ornament ornament--left" data-reveal="fade" viewBox="0 0 220 16" width="220" height="16" aria-hidden="true" focusable="false"><line data-draw x1="0" y1="8" x2="96" y2="8"/><path class="ornament__star" d="M110 1C110.7 6.3 111.7 7.3 117 8 111.7 8.7 110.7 9.7 110 15 109.3 9.7 108.3 8.7 103 8 108.3 7.3 109.3 6.3 110 1Z"/><line class="ornament__r" data-draw x1="124" y1="8" x2="220" y2="8"/></svg>
-          <blockquote data-split="words">“¡Recomendados, una gran empresa!”</blockquote>
-          <figcaption data-reveal="fade" data-delay="300">Atardecer Deportivo CR · en Facebook</figcaption>
-        </figure>
-      </div>
-    </section>
 
   </main>
 
   <!-- ============ CONTACTO ============ -->
   <footer class="footer" id="contacto">
     <div class="container">
-      <div class="footer__cta">
-        <img class="footer__logo" src="assets/img/logo/solmont-wordmark.svg" alt="Solmont Fragancias" loading="lazy" data-reveal="fade">
-        <svg class="ornament" data-reveal="fade" viewBox="0 0 220 16" width="220" height="16" aria-hidden="true" focusable="false"><line data-draw x1="0" y1="8" x2="96" y2="8"/><path class="ornament__star" d="M110 1C110.7 6.3 111.7 7.3 117 8 111.7 8.7 110.7 9.7 110 15 109.3 9.7 108.3 8.7 103 8 108.3 7.3 109.3 6.3 110 1Z"/><line class="ornament__r" data-draw x1="124" y1="8" x2="220" y2="8"/></svg>
-        <h2 class="footer__title" data-reveal="up">Encuentra el aroma que <em>te define.</em></h2>
-        <div data-reveal="up" data-delay="150">
-          <a class="btn btn--gold" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20perfume." target="_blank" rel="noopener" data-magnetic>Escribir por WhatsApp</a>
-        </div>
+      <div class="footer__top" data-reveal="fade">
+        <img class="footer__brand" src="assets/img/logo/solmont-wordmark-inline.svg" alt="Solmont Fragancias" width="176" height="40" loading="lazy">
+        <ul class="footer__contact" aria-label="Contacto">
+          <li><a href="https://wa.me/50672611504" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9.4 8.6c0 3.3 2.7 6 6 6l.9-1.5-1.8-.9-.9.7a4.3 4.3 0 0 1-2.5-2.5l.7-.9-.9-1.8z"/></svg><span>+506 7261 1504</span></a></li>
+          <li><a href="mailto:solmontcr@gmail.com"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg><span>solmontcr@gmail.com</span></a></li>
+          <li><span class="footer__item"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>San José · envíos a todo Costa Rica</span></span></li>
+          <li><a href="https://www.facebook.com/people/Solmont-CR/61597435629227/" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.2 8.4h2.3V5.2h-2.6c-2.3 0-3.6 1.5-3.6 3.7v1.9H8v3.2h2.3V21h3.3v-7h2.5l.5-3.2h-3V9.3c0-.6.3-.9.6-.9z"/></svg><span>Facebook</span></a></li>
+        </ul>
       </div>
-      <dl class="contact" data-stagger="100">
-        <div data-reveal="up"><dt>WhatsApp</dt><dd><a href="https://wa.me/50672611504" target="_blank" rel="noopener">+506 7261 1504</a></dd></div>
-        <div data-reveal="up"><dt>Correo</dt><dd><a href="mailto:solmontcr@gmail.com">solmontcr@gmail.com</a></dd></div>
-        <div data-reveal="up"><dt>Ubicación</dt><dd>San José · envíos a todo Costa Rica</dd></div>
-      </dl>
-      <p class="legal" data-reveal="fade"><span>© <span id="year">2026</span> Solmont Fragancias · <a href="https://www.facebook.com/people/Solmont-CR/61597435629227/" target="_blank" rel="noopener">Facebook</a></span><span>Tu aroma, tu esencia, tu sello.</span></p>
-      <div class="credit" data-reveal="fade">
+      <div class="footer__bottom" data-reveal="fade">
+        <p class="legal"><span>© <span id="year">2026</span> Solmont Fragancias</span><span class="legal__dot" aria-hidden="true">✦</span><span class="legal__tag">Tu aroma, tu esencia, tu sello.</span></p>
+        <div class="credit">
         <a class="credit__link" href="https://wa.me/50688646581?text=Hola%20JC%20Analytics%2C%20vi%20la%20p%C3%A1gina%20de%20Solmont%20Fragancias%20y%20quiero%20informaci%C3%B3n%20para%20una%20p%C3%A1gina%20web." target="_blank" rel="noopener" aria-label="Sitio elaborado por JC Analytics. Escribir a JC Analytics por WhatsApp">
           <span class="credit__text"><span class="credit__kicker">Elaborado por</span><span class="credit__sub">Diseño y desarrollo web</span></span>
           <span class="credit__rule" aria-hidden="true"></span>
           <img src="assets/img/jc-analytics.webp" alt="JC Analytics" width="138" height="30" loading="lazy">
         </a>
+        </div>
       </div>
     </div>
   </footer>

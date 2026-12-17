@@ -706,71 +706,39 @@ html.menu-open .wa-float, html.menu-open .wa-bar { opacity: 0; visibility: hidde
 }
 .pay span { color: var(--text); }
 
-/* ---------- 14. Testimonio ---------- */
-.section--quote { overflow: hidden; }
-.quote-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(48px, 8vw, 120px); }
-.seal { position: relative; flex: none; width: 300px; height: 300px; }
-.seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: turn 32s linear infinite; }
-.seal__core {
-  position: absolute; inset: 23%; display: grid; place-items: center;
-  border: 1px solid var(--hair-strong); border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, #231E16, var(--onyx) 72%);
-  box-shadow: 0 0 0 6px rgba(195, 162, 109, .05), 0 0 70px rgba(195, 162, 109, .16), inset 0 0 30px rgba(0, 0, 0, .6);
-}
-.seal__core img { width: 56%; height: auto; }
-.quote { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.quote blockquote {
-  margin: 0; font-family: var(--serif); font-style: italic; font-weight: 300;
-  font-size: clamp(38px, 5vw, 72px); line-height: 1.06; color: var(--ivory); text-wrap: balance;
-}
-.quote figcaption {
-  display: flex; align-items: center; gap: 14px;
-  font-size: 12px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; color: var(--text-muted);
-}
-.quote figcaption::before { content: ""; flex: none; width: 40px; height: 1px; background: var(--gold); }
 
 /* ---------- 15. Preguntas ---------- */
 
 /* ---------- 16. Contacto / pie ---------- */
 .footer {
-  position: relative; overflow: hidden; padding: clamp(100px, 12vw, 170px) 0 48px; text-align: center;
-  background: radial-gradient(70% 55% at 50% 0%, rgba(195, 162, 109, .13), transparent 70%), var(--onyx);
+  position: relative; overflow: hidden; padding: 40px 0 34px;
+  background: radial-gradient(60% 140% at 50% 0%, rgba(195, 162, 109, .08), transparent 70%), var(--onyx);
   border-top: 1px solid var(--hair);
 }
-.footer__cta { display: flex; flex-direction: column; align-items: center; gap: 30px; }
-.footer__logo { width: clamp(230px, 26vw, 340px); height: auto; filter: drop-shadow(0 0 30px rgba(195, 162, 109, .22)); }
-.footer__title {
-  margin: 0; max-width: 14em;
-  font-family: var(--serif); font-weight: 300; font-size: clamp(42px, 5.8vw, 82px); line-height: 1.02;
-  color: var(--ivory); text-wrap: balance;
+/* Pie compacto: marca + contacto en una línea, legal + sello en otra */
+.footer__top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px;
+  padding-bottom: 26px; border-bottom: 1px solid var(--hair);
 }
-.footer__title em {
-  font-style: italic; color: var(--gold-hi);
-  background-image: var(--foil-v); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+.footer__brand { display: block; height: 34px; width: auto; filter: drop-shadow(0 0 18px rgba(195, 162, 109, .2)); }
+.footer__contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+.footer__contact li { display: flex; }
+.footer__contact a, .footer__item {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px;
+  font-size: 14.5px; letter-spacing: .02em; color: var(--text-soft); text-decoration: none;
+  transition: color .4s var(--ease);
 }
-.contact {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px;
-  margin: clamp(72px, 9vw, 110px) 0 44px; padding: 40px 0;
-  border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
-}
-.contact dt { font-size: 11px; font-weight: 400; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
-.contact dd { margin: 4px 0 0; font-family: var(--serif); font-size: 21px; line-height: 1.35; color: var(--text); }
-.contact dd a {
-  display: inline-block; padding: 8px 0; color: var(--text);
-  text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .28em;
-  transition: color .3s var(--ease), text-decoration-color .4s var(--ease);
-}
-.contact dd a:hover { color: var(--gold-foil); text-decoration-color: var(--gold); }
-.legal { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 13px; color: var(--text-muted); }
-/* Centrado: el botón flotante de WhatsApp (abajo a la derecha) ya no tapa el texto */
-.legal > span + span::before { content: "✦"; margin-right: 28px; font-size: 9px; color: var(--gold); vertical-align: 2px; }
-.legal a { color: var(--text-soft); }
+.footer__contact svg { flex: none; color: var(--gold); transition: transform .5s var(--ease-lux); }
+.footer__contact a:hover, .footer__contact a:focus-visible { color: var(--gold-hi); }
+.footer__contact a:hover svg { transform: translateY(-2px); }
+.footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-top: 20px; }
+.legal { margin: 0; display: flex; flex-wrap: wrap; align-items: center; font-size: 12.5px; letter-spacing: .02em; color: var(--text-muted); }
+.legal__dot { margin: 0 14px; font-size: 8px; color: var(--gold); }
 
 /* Sello de autoría: JC Analytics (abre su WhatsApp) */
-.credit { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--hair); display: flex; justify-content: center; }
+.credit { display: flex; }
 .credit__link {
-  display: inline-flex; align-items: center; gap: 16px; padding: 10px 20px 10px 18px;
+  display: inline-flex; align-items: center; gap: 12px; padding: 7px 16px 7px 14px;
   border: 1px solid var(--hair); border-radius: 999px; background: rgba(255, 255, 255, .015);
   text-decoration: none;
   transition: border-color .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease);
@@ -780,10 +748,14 @@ html.menu-open .wa-float, html.menu-open .wa-bar { opacity: 0; visibility: hidde
   box-shadow: 0 0 34px -10px rgba(195, 162, 109, .35);
 }
 .credit__text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.3; text-align: left; }
-.credit__kicker { font-size: 9.5px; font-weight: 400; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
-.credit__sub { font-size: 11.5px; letter-spacing: .04em; color: var(--text-muted); }
+.credit__kicker { font-size: 9px; font-weight: 400; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.credit__sub { font-size: 10.5px; letter-spacing: .04em; color: var(--text-muted); }
 .credit__rule { flex: none; width: 1px; align-self: stretch; background: var(--hair-strong); }
-.credit img { display: block; height: 28px; width: auto; }
+.credit img { display: block; height: 22px; width: auto; }
+/* Escritorio: deja libre la esquina del botón flotante de WhatsApp (right 28px, 62px) */
+@media (min-width: 761px) {
+  .footer__bottom { padding-right: max(0px, calc(104px - max(var(--gutter), (100vw - var(--max)) / 2 + var(--gutter)))); }
+}
 
 /* ---------- 17. WhatsApp flotante (escritorio) y barra fija (celular) ---------- */
 .wa-float {
@@ -854,11 +826,11 @@ html.menu-open .wa-float, html.menu-open .wa-bar { opacity: 0; visibility: hidde
   .experience__grid { grid-template-columns: minmax(0, 1fr); }
   .experience__mono { width: 90vw; right: -30%; top: 2%; }
 
-  .quote-row { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
   .quote { align-items: center; }
   .quote figcaption { flex-direction: column; gap: 12px; }
 
-  .contact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .footer__top, .footer__bottom { justify-content: center; text-align: center; }
+  .footer__contact { justify-content: center; }
 }
 @media (max-width: 760px) {
   .site-header__actions .btn--outline { display: none; }
@@ -941,21 +913,23 @@ html.menu-open .wa-float, html.menu-open .wa-bar { opacity: 0; visibility: hidde
 
   .pay { padding: 14px 20px; border-radius: 22px; }
 
-  .seal { width: 230px; height: 230px; }
 
 
-  .contact { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .legal { justify-content: center; text-align: center; flex-direction: column; align-items: center; }
-  .legal > span + span::before { display: none; }
-  .credit__link { gap: 12px; padding: 9px 16px 9px 14px; }
-  .credit img { height: 24px; }
+  .footer { padding-top: 34px; }
+  .footer__top { flex-direction: column; gap: 14px; padding-bottom: 20px; }
+  .footer__brand { height: 30px; }
+  .footer__contact { flex-direction: column; gap: 0; }
+  .footer__contact a, .footer__item { min-height: 36px; font-size: 14px; }
+  .footer__bottom { flex-direction: column; gap: 14px; }
+  .legal { flex-direction: column; gap: 4px; }
+  .legal__dot { display: none; }
 }
 
 /* ---------- 20. Respeta "reducir movimiento" del sistema ---------- */
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-ready) { scroll-behavior: auto; }
   .silk-path, .hero__glow, .hero__star, .ornament__star, .brand__name::after,
-  .marquee__track, .thumbs__track, .seal svg, .story__icon::before, .scroll-cue span, .wa-float::before,
+  .marquee__track, .thumbs__track, .story__icon::before, .scroll-cue span, .wa-float::before,
   .mobile-menu, .mobile-menu__links li {
     animation: none !important;
   }
