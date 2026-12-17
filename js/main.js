@@ -5,7 +5,11 @@
    - Menú móvil: abrir/cerrar, Escape, clic en enlace, cierre al pasar a escritorio
    - Desplazamiento suave a anclas con easing propio (solo con html.motion-ready;
      sin ella el CSS usa scroll-behavior:smooth nativo)
-   - Filtro de favoritos animado (salida, FLIP de reacomodo y entrada escalonada)
+   - Un solo botón de WhatsApp a la vista: html.hero-cta-in-view mientras se ve
+     el botón de la portada (el CSS oculta encabezado, flotante y barra)
+   - Riel deslizable de favoritos: flechas anterior/siguiente y barra de avance
+   - Filtro de favoritos animado (salida, FLIP de reacomodo y entrada escalonada);
+     al filtrar, el riel vuelve al inicio
    - Año del pie de página
    - Seguro: si motion.js no confirmó su arranque, quita motion-ready
    ========================================================================== */
@@ -158,6 +162,64 @@
     });
   });
 
+  /* ---------- Un solo botón de WhatsApp a la vista ----------
+     Mientras el botón de la portada se ve, html.hero-cta-in-view oculta (vía CSS)
+     el botón del encabezado, el flotante y la barra del celular. Sin JS o sin
+     IntersectionObserver la clase nunca se pone y todo queda visible. */
+  safe('hero-cta', function () {
+    var cta = doc.querySelector('.hero__cta');
+    if (!cta || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      var e = entries[entries.length - 1];
+      root.classList.toggle('hero-cta-in-view', e.isIntersecting);
+    }, { threshold: 0 }).observe(cta);
+  });
+
+  /* ---------- Riel de favoritos: flechas y barra de avance ---------- */
+  var rails = [];
+  function syncRails(reset) {
+    rails.forEach(function (r) { if (reset) r.reset(); else r.update(); });
+  }
+  safe('rail', function () {
+    all('[data-rail]').forEach(function (rail) {
+      var scope = rail.parentElement || doc;
+      var prev = scope.querySelector('[data-rail-prev]');
+      var next = scope.querySelector('[data-rail-next]');
+      var thumb = scope.querySelector('[data-rail-thumb]');
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var sw = rail.scrollWidth, cw = rail.clientWidth, max = Math.max(0, sw - cw), x = rail.scrollLeft;
+        if (prev) prev.disabled = x <= 2;
+        if (next) next.disabled = x >= max - 2;
+        if (thumb) {
+          var vis = sw > 0 ? Math.min(1, cw / sw) : 1;
+          thumb.style.width = (vis * 100).toFixed(2) + '%';
+          thumb.style.left = (sw > 0 ? Math.min(1 - vis, x / sw) * 100 : 0).toFixed(2) + '%';
+        }
+      }
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      function stepSize() {
+        var card = rail.querySelector('.card:not([hidden])');
+        var gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+        return card ? card.getBoundingClientRect().width + gap : rail.clientWidth * 0.8;
+      }
+      function go(dir) {
+        rail.scrollBy({ left: dir * stepSize(), behavior: reduced() ? 'auto' : 'smooth' });
+      }
+      if (prev) prev.addEventListener('click', function () { go(-1); });
+      if (next) next.addEventListener('click', function () { go(1); });
+      rail.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      window.addEventListener('load', update);
+      rails.push({
+        update: update,
+        reset: function () { rail.scrollLeft = 0; update(); }
+      });
+      update();
+    });
+  });
+
   /* ---------- Filtro de favoritos (animado) ---------- */
   safe('filter', function () {
     var buttons = all('[data-filter]');
@@ -185,6 +247,7 @@
         card.hidden = !matches(card, value);
         if (!card.hidden) markShown(card);
       });
+      syncRails(true);
     }
 
     function applyAnimated(value) {
@@ -202,6 +265,7 @@
         var first = staying.map(function (c) { return c.getBoundingClientRect(); });
         leaving.forEach(function (c) { c.hidden = true; c.classList.remove('is-filter-out'); });
         entering.forEach(function (c) { c.classList.add('is-filter-in'); c.hidden = false; markShown(c); });
+        syncRails(true); // el riel vuelve al inicio; el FLIP anima el reacomodo
         // … último (nueva posición) e invertir
         staying.forEach(function (c, i) {
           var last = c.getBoundingClientRect();
@@ -220,6 +284,7 @@
             later(function () {
               if (my !== token) return;
               cards.forEach(cleanup);
+              syncRails(false);
             }, 900 + entering.length * 80);
           });
         });

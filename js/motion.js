@@ -157,7 +157,7 @@
     intro.done = false;
     root.classList.add('m-intro'); // tapa obsidiana instantánea (CSS) mientras llega el DOM
     // Seguro total: pase lo que pase, los revelados se liberan a los 3.2 s
-    setTimeout(releaseIntro, 3200);
+    setTimeout(releaseIntro, 1800);
   })();
 
   /* Ruta del monograma relativa a este script (js/motion.js -> assets/img/logo/…) */
@@ -195,18 +195,18 @@
       requestAnimationFrame(function () {
         el.classList.add('is-leaving');
         // Los revelados del hero arrancan mientras la cortina sube
-        setTimeout(releaseIntro, 260);
+        setTimeout(releaseIntro, 120);
         setTimeout(function () {
           if (el.parentNode) el.parentNode.removeChild(el);
           root.classList.remove('m-intro', 'm-intro-live');
-        }, 1100);
+        }, 800);
       });
     }
-    var MIN = 1050; // la línea dorada termina de llenarse
+    var MIN = 600; // la línea dorada termina de llenarse (corto: la portada debe verse en ~1 s)
     function onLoad() { setTimeout(leave, Math.max(0, MIN - (Date.now() - t0))); }
     if (doc.readyState === 'complete') onLoad();
     else window.addEventListener('load', onLoad, { once: true });
-    setTimeout(leave, 2500); // máximo absoluto
+    setTimeout(leave, 1200); // máximo absoluto
     api.skipIntro = leave;
   }
 
@@ -689,38 +689,62 @@
   }
 
   /* ======================================================================
-     Cursor dorado: punto + aro con retardo (lerp)
+     Cursor luxury: la flecha dorada es el cursor nativo (CSS). Aquí: halo de
+     luz con retardo (lerp) + estela de destellos dorados (Web Animations API).
      ====================================================================== */
   var Cursor = { on: false };
   function initCursor() {
-    var dot = doc.createElement('div');
+    var dot = doc.createElement('div');            // se conserva por compatibilidad (oculto en CSS)
     dot.className = 'm-cursor';
     dot.setAttribute('aria-hidden', 'true');
-    dot.innerHTML = '<span class="m-cursor__dot"></span>';
     var ring = doc.createElement('div');
     ring.className = 'm-cursor-ring';
     ring.setAttribute('aria-hidden', 'true');
     ring.innerHTML = '<span class="m-cursor-ring__circle"></span>';
     doc.body.appendChild(ring);
     doc.body.appendChild(dot);
-    var tx = -100, ty = -100, dx = -100, dy = -100, rx = -100, ry = -100, seen = false;
+
+    // Pool fijo de destellos: sin crear nodos mientras se mueve el mouse
+    var POOL = 14, sparks = [], si = 0;
+    for (var i = 0; i < POOL; i++) {
+      var s = doc.createElement('span');
+      s.className = 'm-spark' + (i % 4 === 0 ? ' m-spark--star' : '');
+      s.setAttribute('aria-hidden', 'true');
+      doc.body.appendChild(s);
+      sparks.push(s);
+    }
+    var lastX = -1e4, lastY = -1e4, lastT = 0;
+    function emitSpark(x, y, now) {
+      var d = Math.hypot(x - lastX, y - lastY);
+      if (d < 22 || now - lastT < 34 || !sparks[0].animate) return;
+      lastX = x; lastY = y; lastT = now;
+      var el = sparks[si]; si = (si + 1) % POOL;
+      var jx = (Math.random() - .5) * 10, jy = (Math.random() - .5) * 10;
+      var drift = 10 + Math.random() * 14, sc = .55 + Math.random() * .6;
+      var x0 = (x + jx).toFixed(1), y0 = (y + jy).toFixed(1);
+      el.animate([
+        { opacity: .95, transform: 'translate3d(' + x0 + 'px,' + y0 + 'px,0) scale(' + sc + ') rotate(0deg)' },
+        { opacity: 0, transform: 'translate3d(' + x0 + 'px,' + (y + jy + drift).toFixed(1) + 'px,0) scale(.1) rotate(90deg)' }
+      ], { duration: 650 + Math.random() * 350, easing: 'cubic-bezier(.16,1,.3,1)' });
+    }
+
+    var tx = -100, ty = -100, rx = -100, ry = -100, seen = false;
     var HOVER = 'a, button, summary, label, select, [role="button"], [data-tilt], [data-magnetic]';
     var TEXT = 'input, textarea, select, [contenteditable="true"]';
 
     function task(dt) {
       if (!Cursor.on) return false;
-      dx = lerp(dx, tx, ease(0.55, dt)); dy = lerp(dy, ty, ease(0.55, dt));
-      rx = lerp(rx, tx, ease(0.16, dt)); ry = lerp(ry, ty, ease(0.16, dt));
-      dot.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+      rx = lerp(rx, tx, ease(0.2, dt)); ry = lerp(ry, ty, ease(0.2, dt));
       ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
-      return Math.abs(rx - tx) > 0.1 || Math.abs(ry - ty) > 0.1 || Math.abs(dx - tx) > 0.1;
+      return Math.abs(rx - tx) > 0.1 || Math.abs(ry - ty) > 0.1;
     }
     function enable() { return env.fine && !env.reduce; }
     doc.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse' || !enable()) return;
       tx = e.clientX; ty = e.clientY;
-      if (!seen) { seen = true; dx = rx = tx; dy = ry = ty; }
+      if (!seen) { seen = true; rx = tx; ry = ty; }
       if (!Cursor.on) { Cursor.on = true; root.classList.add('has-cursor'); }
+      emitSpark(tx, ty, e.timeStamp || Date.now());
       Ticker.add(task);
     }, { passive: true });
     doc.addEventListener('pointerover', function (e) {
@@ -728,8 +752,8 @@
       var t = e.target && e.target.closest ? e.target : null;
       var isText = !!(t && t.closest(TEXT));
       var isHover = !isText && !!(t && t.closest(HOVER));
-      ring.classList.toggle('is-hover', isHover); dot.classList.toggle('is-hover', isHover);
-      ring.classList.toggle('is-hidden', isText); dot.classList.toggle('is-hidden', isText);
+      ring.classList.toggle('is-hover', isHover);
+      ring.classList.toggle('is-hidden', isText);
     }, { passive: true });
     doc.addEventListener('pointerdown', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') { disable(); return; }

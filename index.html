@@ -28,10 +28,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=4">
-  <link rel="stylesheet" href="css/motion.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/motion.css?v=4">
   <!-- Motor de animaciones: sin defer para que el estado inicial aplique antes del primer pintado -->
-  <script src="js/motion.js?v=3"></script>
+  <script src="js/motion.js?v=4"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -48,6 +48,9 @@
       <linearGradient id="g-orn-r" gradientUnits="userSpaceOnUse" x1="124" y1="0" x2="220" y2="0">
         <stop offset="0" stop-color="#E6CB95"/><stop offset="1" stop-color="#C3A26D" stop-opacity="0"/>
       </linearGradient>
+      <linearGradient id="g-halo" gradientUnits="userSpaceOnUse" x1="60" y1="10" x2="340" y2="390">
+        <stop offset="0" stop-color="#F8EBC6"/><stop offset=".4" stop-color="#D5AF66"/><stop offset=".75" stop-color="#8A6A3A" stop-opacity=".5"/><stop offset="1" stop-color="#C3A26D" stop-opacity=".12"/>
+      </linearGradient>
     </defs>
   </svg>
 
@@ -60,11 +63,11 @@
       <nav class="nav" aria-label="Principal">
         <a href="#favoritos">Favoritos</a>
         <a href="#historias">Historias</a>
-        <a href="#experiencia">Atención VIP</a>
+        <a href="#experiencia">Asesoría</a>
         <a href="#comprar">Cómo comprar</a>
       </nav>
       <div class="site-header__actions">
-        <a class="btn btn--outline" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20atenci%C3%B3n%20VIP%20para%20elegir%20un%20perfume." target="_blank" rel="noopener" data-magnetic><i class="star-glyph" aria-hidden="true"></i>Atención VIP<span class="sr-only"> por WhatsApp</span></a>
+        <a class="btn btn--outline" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20perfume." target="_blank" rel="noopener" data-magnetic><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Escríbenos<span class="sr-only"> por WhatsApp</span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú">
           <span class="menu-toggle__line" aria-hidden="true"></span>
           <span class="menu-toggle__line" aria-hidden="true"></span>
@@ -79,22 +82,25 @@
       <ul class="mobile-menu__links">
         <li><a href="#favoritos">Favoritos</a></li>
         <li><a href="#historias">Historias</a></li>
-        <li><a href="#experiencia">Atención VIP</a></li>
+        <li><a href="#experiencia">Asesoría</a></li>
         <li><a href="#comprar">Cómo comprar</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
       <svg class="ornament" viewBox="0 0 220 16" width="220" height="16" aria-hidden="true" focusable="false"><line x1="0" y1="8" x2="96" y2="8"/><path class="ornament__star" d="M110 1C110.7 6.3 111.7 7.3 117 8 111.7 8.7 110.7 9.7 110 15 109.3 9.7 108.3 8.7 103 8 108.3 7.3 109.3 6.3 110 1Z"/><line class="ornament__r" x1="124" y1="8" x2="220" y2="8"/></svg>
-      <a class="btn btn--gold" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20atenci%C3%B3n%20VIP%20para%20elegir%20un%20perfume." target="_blank" rel="noopener">Pedir asesoría VIP por WhatsApp</a>
+      <a class="btn btn--gold" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20perfume." target="_blank" rel="noopener">Pedir asesoría por WhatsApp</a>
       <p class="mobile-menu__meta"><a href="https://wa.me/50672611504" target="_blank" rel="noopener">+506 7261 1504</a><a href="mailto:solmontcr@gmail.com">solmontcr@gmail.com</a></p>
       <p class="mobile-menu__slogan">Tu esencia. Tu elección. Tu momento.</p>
     </div>
   </nav>
 
   <main id="contenido">
-    <!-- ============ PORTADA ============ -->
-    <section class="hero" id="inicio" data-hero aria-label="Solmont Fragancias">
+    <!-- ============ PORTADA: el frasco al centro como único punto focal ============
+         Todo lo esencial cabe en una pantalla (1365×630, 1440×900, 390×844, 360×740).
+         Título, frasco, botón y garantías se ven sin esperar animaciones;
+         solo la decoración (SOLMONT de fondo, halo, seda, partículas) entra animada. -->
+    <section class="hero" id="inicio" data-hero aria-labelledby="hero-title">
       <div class="hero__glow" aria-hidden="true"></div>
-      <div class="hero__silk" data-depth-x="48" data-depth-y="30" aria-hidden="true">
+      <div class="hero__silk" data-depth-x="40" data-depth-y="22" aria-hidden="true">
         <svg viewBox="0 0 800 420">
           <defs><linearGradient id="seda" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C3A26D" stop-opacity="0"/><stop offset=".45" stop-color="#F3DDA6" stop-opacity=".95"/><stop offset="1" stop-color="#C3A26D" stop-opacity=".2"/></linearGradient></defs>
           <path class="silk-path silk-path--1" d="M0,410 C180,330 380,300 800,150" fill="none" stroke="url(#seda)" stroke-width="3"/>
@@ -102,58 +108,58 @@
           <path class="silk-path silk-path--3" d="M150,420 C330,380 540,370 800,290" fill="none" stroke="url(#seda)" stroke-width="6" stroke-opacity=".35"/>
         </svg>
       </div>
-      <div class="hero__bottle-wrap" data-parallax="0.12" aria-hidden="true">
-        <img class="hero__bottle" data-depth-x="-36" data-depth-y="-22" src="assets/img/solmont-frasco.jpg" alt="" width="330" height="540">
-      </div>
       <canvas class="hero-particles" data-particles aria-hidden="true"></canvas>
       <div class="hero__frame" aria-hidden="true">
         <i class="hero__corner hero__corner--tl"></i><i class="hero__corner hero__corner--tr"></i><i class="hero__corner hero__corner--bl"></i><i class="hero__corner hero__corner--br"></i>
       </div>
-      <p class="hero__side hero__side--l" aria-hidden="true">Selección privada</p>
-      <p class="hero__side hero__side--r" aria-hidden="true">Atención VIP</p>
 
-      <div class="hero__content" data-depth-x="12" data-depth-y="8">
-        <p class="hero__kicker" data-reveal="fade">Perfumería de diseñador y de nicho · San José</p>
-        <svg class="hero__star" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 1C12.9 8.4 15.6 11.1 23 12 15.6 12.9 12.9 15.6 12 23 11.1 15.6 8.4 12.9 1 12 8.4 11.1 11.1 8.4 12 1Z" fill="url(#g-foil)"/></svg>
-        <h1 class="brand">
-          <span class="brand__name" data-split="chars">SOLMONT</span>
-          <span class="brand__sub" data-reveal="fade" data-delay="500">FRAGANCIAS</span>
-        </h1>
-        <p class="slogan" data-split="words">Tu aroma, tu esencia, tu sello.</p>
-        <svg class="ornament" data-reveal="fade" data-delay="300" viewBox="0 0 220 16" width="220" height="16" aria-hidden="true" focusable="false"><line data-draw x1="0" y1="8" x2="96" y2="8"/><path class="ornament__star" d="M110 1C110.7 6.3 111.7 7.3 117 8 111.7 8.7 110.7 9.7 110 15 109.3 9.7 108.3 8.7 103 8 108.3 7.3 109.3 6.3 110 1Z"/><line class="ornament__r" data-draw x1="124" y1="8" x2="220" y2="8"/></svg>
-        <p class="hero__text" data-reveal="up" data-delay="200">Perfumes 100% originales de diseñador y de nicho, con atención personalizada y envíos a todo Costa Rica.</p>
-        <div class="hero__ctas" data-reveal="up" data-delay="350">
-          <a class="btn btn--gold" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20atenci%C3%B3n%20VIP%20para%20elegir%20un%20perfume." target="_blank" rel="noopener" data-magnetic>Pedir asesoría VIP por WhatsApp</a>
-          <a class="btn btn--ghost" href="#favoritos" data-magnetic>Explorar la colección</a>
+      <div class="hero__stage">
+        <div class="hero__copy">
+          <p class="hero__kicker">Perfumería · San José</p>
+          <h1 class="hero__title" id="hero-title">Perfumes originales de diseñador y nicho.</h1>
+          <p class="slogan" data-split="words">Tu aroma, tu esencia, tu sello.</p>
         </div>
+
+        <div class="hero__center">
+          <div class="hero__ghost" data-depth-x="22" data-depth-y="12" aria-hidden="true">
+            <p class="brand__name" data-split="chars">SOLMONT</p>
+          </div>
+          <div class="hero__halo" data-depth-x="16" data-depth-y="10" aria-hidden="true">
+            <svg viewBox="0 0 400 400" focusable="false">
+              <circle class="hero__halo-dash" cx="200" cy="200" r="197"/>
+              <path class="hero__halo-arc" data-draw d="M222 21.35A180 180 0 1 1 178 21.35"/>
+              <path class="hero__halo-star" d="M200 6C201.3 15.6 204.4 18.7 214 20 204.4 21.3 201.3 24.4 200 34 198.7 24.4 195.6 21.3 186 20 195.6 18.7 198.7 15.6 200 6Z"/>
+            </svg>
+          </div>
+          <div class="hero__product" data-depth-x="-20" data-depth-y="-12">
+            <div class="hero__float">
+              <img class="hero__bottle" src="assets/img/hero/frasco-solmont.svg" alt="Frasco Solmont Fragancias" width="500" height="860" decoding="async" fetchpriority="high">
+              <img class="hero__sheen" src="assets/img/hero/frasco-solmont-sheen.svg" alt="" aria-hidden="true" width="500" height="860" decoding="async">
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__offer">
+          <p class="hero__lead">Te asesoramos para elegir tu aroma o el regalo ideal.</p>
+          <a class="btn btn--gold hero__cta" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20perfume." target="_blank" rel="noopener" data-magnetic>Pedir asesoría por WhatsApp</a>
+        </div>
+
+        <ul class="hero__trust" aria-label="Garantías Solmont">
+          <li><span class="hero__trust-icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg></span><span>Perfumes 100% originales</span></li>
+          <li><span class="hero__trust-icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="12" height="12" rx="2"/><path d="M9 9V6h6v3M10 3h4v3h-4z"/></svg></span><span>De diseñador y de nicho</span></li>
+          <li><span class="hero__trust-icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span>Atención 100% personalizada</span></li>
+          <li><span class="hero__trust-icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span>Envíos a todo Costa Rica</span></li>
+        </ul>
       </div>
-      <a class="scroll-cue" href="#garantias" data-reveal="fade" data-delay="900">Desliza<span aria-hidden="true"></span></a>
     </section>
 
-    <!-- ============ GARANTÍAS ============ -->
-    <section class="trust" id="garantias" aria-label="Garantías Solmont">
-      <ul class="trust__list" data-stagger="110">
-        <li data-reveal="up"><span class="trust__icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3A26D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg></span><span>Perfumes 100% originales</span></li>
-        <li data-reveal="up"><span class="trust__icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3A26D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="12" height="12" rx="2"/><path d="M9 9V6h6v3M10 3h4v3h-4z"/></svg></span><span>De diseñador y de nicho</span></li>
-        <li data-reveal="up"><span class="trust__icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3A26D" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span>Atención 100% personalizada</span></li>
-        <li data-reveal="up"><span class="trust__icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3A26D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span>Envíos a todo Costa Rica</span></li>
-      </ul>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track" data-marquee>
-        <div class="marquee__group"><span>Sauvage</span><i></i><span>Coco Mademoiselle</span><i></i><span>Libre</span><i></i><span>Eros</span><i></i><span>J&#39;adore</span><i></i><span>Miss Dior</span><i></i><span>Coco Noir</span><i></i><span>MYSLF</span><i></i></div>
-        <div class="marquee__group"><span>Sauvage</span><i></i><span>Coco Mademoiselle</span><i></i><span>Libre</span><i></i><span>Eros</span><i></i><span>J&#39;adore</span><i></i><span>Miss Dior</span><i></i><span>Coco Noir</span><i></i><span>MYSLF</span><i></i></div>
-      </div>
-    </div>
-
-    <!-- ============ FAVORITOS ============ -->
-    <section class="section section--favs" id="favoritos">
+    <!-- ============ FAVORITOS (vitrina deslizable con filtro) ============ -->
+    <section class="section section--favs" id="favoritos" aria-labelledby="favs-title">
       <div class="container">
         <div class="section__head">
           <div class="section__intro">
-            <p class="eyebrow" data-reveal="fade">Favoritos del mundo</p>
-            <h2 class="h2" data-split="words">Los que todos preguntan, ahora en Solmont.</h2>
+            <p class="eyebrow" data-reveal="fade">Favoritos</p>
+            <h2 class="h2" id="favs-title" data-split="words">Los clásicos, 100% originales.</h2>
           </div>
           <div class="filters" role="group" aria-label="Filtrar fragancias" data-reveal="up" data-delay="200">
             <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
@@ -161,175 +167,161 @@
             <button type="button" data-filter="el" aria-pressed="false">Para él</button>
           </div>
         </div>
-        <div class="grid" data-stagger="90">
-        <article class="card" data-g="ella" data-reveal="up">
-          <div class="card__inner" data-tilt>
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1708733145706-82da0d0596e9?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1708733145706-82da0d0596e9?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1708733145706-82da0d0596e9?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 900px) 50vw, (max-width: 1100px) 33vw, 300px" alt="Chanel Coco Mademoiselle sobre satín rosado" loading="lazy" style="object-position: center">
-              <span class="card__badge"><i class="star-glyph" aria-hidden="true"></i>Selección privada</span>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Ella · Chanel</span>
-              <h3 class="card__name">Coco Mademoiselle</h3>
-              <p class="card__notes">Floral ámbar · naranja, rosa y pachulí</p>
-              <div class="card__foot">
-                <span class="card__price">₡[PRECIO]</span>
-                <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Chanel%20Coco%20Mademoiselle.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+        <div class="rail" id="favs-rail" data-rail data-stagger="90" tabindex="0" role="region" aria-label="Fragancias favoritas">
+          <article class="card" data-g="ella" data-reveal="up">
+            <div class="card__inner" data-tilt>
+              <div class="card__stage">
+                <div class="card__media"><img src="https://images.unsplash.com/photo-1708733145706-82da0d0596e9?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1708733145706-82da0d0596e9?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1708733145706-82da0d0596e9?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 560px) 62vw, (max-width: 1100px) 32vw, 280px" alt="Chanel Coco Mademoiselle sobre satín rosado" loading="lazy" style="object-position: center"></div>
               </div>
-            </div>
-          </div>
-        </article>
-        <article class="card" data-g="el" data-reveal="up">
-          <div class="card__inner" data-tilt>
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1747916148863-7164d8920b57?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1747916148863-7164d8920b57?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1747916148863-7164d8920b57?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 900px) 50vw, (max-width: 1100px) 33vw, 300px" alt="Dior Sauvage iluminado en azul" loading="lazy" style="object-position: center">
-              <span class="card__badge"><i class="star-glyph" aria-hidden="true"></i>Selección privada</span>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Él · Dior</span>
-              <h3 class="card__name">Sauvage</h3>
-              <p class="card__notes">Aromático fresco · bergamota, pimienta y ambroxan</p>
-              <div class="card__foot">
-                <span class="card__price">₡[PRECIO]</span>
-                <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Dior%20Sauvage.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+              <div class="card__body">
+                <span class="card__tag">Ella · Chanel</span>
+                <h3 class="card__name">Coco Mademoiselle</h3>
+                <p class="card__notes">Floral ámbar · naranja, rosa y pachulí</p>
+                <div class="card__foot">
+                  <span class="card__price">₡[PRECIO]</span>
+                  <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Chanel%20Coco%20Mademoiselle.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+                </div>
               </div>
+              <span class="card__sheen" aria-hidden="true"></span>
             </div>
-          </div>
-        </article>
-        <article class="card" data-g="ella" data-reveal="up">
-          <div class="card__inner" data-tilt>
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1734779755003-aac30bc986eb?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1734779755003-aac30bc986eb?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1734779755003-aac30bc986eb?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 900px) 50vw, (max-width: 1100px) 33vw, 300px" alt="YSL Libre junto a su caja" loading="lazy" style="object-position: 35% center">
-              <span class="card__badge"><i class="star-glyph" aria-hidden="true"></i>Selección privada</span>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Ella · Yves Saint Laurent</span>
-              <h3 class="card__name">Libre</h3>
-              <p class="card__notes">Floral · lavanda y flor de azahar</p>
-              <div class="card__foot">
-                <span class="card__price">₡[PRECIO]</span>
-                <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Yves%20Saint%20Laurent%20Libre.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="card" data-g="el" data-reveal="up">
+            <div class="card__inner" data-tilt>
+              <div class="card__stage">
+                <div class="card__media"><img src="https://images.unsplash.com/photo-1747916148863-7164d8920b57?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1747916148863-7164d8920b57?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1747916148863-7164d8920b57?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 560px) 62vw, (max-width: 1100px) 32vw, 280px" alt="Dior Sauvage iluminado en azul" loading="lazy" style="object-position: center"></div>
               </div>
-            </div>
-          </div>
-        </article>
-        <article class="card" data-g="el" data-reveal="up">
-          <div class="card__inner" data-tilt>
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1624798956425-ef88fc12b540?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1624798956425-ef88fc12b540?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1624798956425-ef88fc12b540?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 900px) 50vw, (max-width: 1100px) 33vw, 300px" alt="Versace Eros junto a una rosa" loading="lazy" style="object-position: 45% center">
-              <span class="card__badge"><i class="star-glyph" aria-hidden="true"></i>Selección privada</span>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Él · Versace</span>
-              <h3 class="card__name">Eros</h3>
-              <p class="card__notes">Aromático · menta, manzana verde y vainilla</p>
-              <div class="card__foot">
-                <span class="card__price">₡[PRECIO]</span>
-                <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Versace%20Eros.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+              <div class="card__body">
+                <span class="card__tag">Él · Dior</span>
+                <h3 class="card__name">Sauvage</h3>
+                <p class="card__notes">Aromático fresco · bergamota, pimienta y ambroxan</p>
+                <div class="card__foot">
+                  <span class="card__price">₡[PRECIO]</span>
+                  <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Dior%20Sauvage.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+                </div>
               </div>
+              <span class="card__sheen" aria-hidden="true"></span>
             </div>
-          </div>
-        </article>
-        <article class="card" data-g="ella" data-reveal="up">
-          <div class="card__inner" data-tilt>
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1762518883925-cb26fdeb51cb?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1762518883925-cb26fdeb51cb?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1762518883925-cb26fdeb51cb?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 900px) 50vw, (max-width: 1100px) 33vw, 300px" alt="Miss Dior Eau de Parfum sobre una mesa" loading="lazy" style="object-position: 47% center">
-              <span class="card__badge"><i class="star-glyph" aria-hidden="true"></i>Selección privada</span>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Ella · Dior</span>
-              <h3 class="card__name">Miss Dior</h3>
-              <p class="card__notes">Floral · rosa y notas frescas</p>
-              <div class="card__foot">
-                <span class="card__price">₡[PRECIO]</span>
-                <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Dior%20Miss%20Dior.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="card" data-g="ella" data-reveal="up">
+            <div class="card__inner" data-tilt>
+              <div class="card__stage">
+                <div class="card__media"><img src="https://images.unsplash.com/photo-1734779755003-aac30bc986eb?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1734779755003-aac30bc986eb?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1734779755003-aac30bc986eb?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 560px) 62vw, (max-width: 1100px) 32vw, 280px" alt="YSL Libre junto a su caja" loading="lazy" style="object-position: 35% center"></div>
               </div>
-            </div>
-          </div>
-        </article>
-        <article class="card" data-g="el" data-reveal="up">
-          <div class="card__inner" data-tilt>
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1761845047498-56827f416735?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1761845047498-56827f416735?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1761845047498-56827f416735?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 900px) 50vw, (max-width: 1100px) 33vw, 300px" alt="YSL MYSLF entre piedras" loading="lazy" style="object-position: 53% center">
-              <span class="card__badge"><i class="star-glyph" aria-hidden="true"></i>Selección privada</span>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Él · Yves Saint Laurent</span>
-              <h3 class="card__name">MYSLF</h3>
-              <p class="card__notes">Floral amaderado · azahar y maderas</p>
-              <div class="card__foot">
-                <span class="card__price">₡[PRECIO]</span>
-                <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Yves%20Saint%20Laurent%20MYSLF.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+              <div class="card__body">
+                <span class="card__tag">Ella · Yves Saint Laurent</span>
+                <h3 class="card__name">Libre</h3>
+                <p class="card__notes">Floral · lavanda y flor de azahar</p>
+                <div class="card__foot">
+                  <span class="card__price">₡[PRECIO]</span>
+                  <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Yves%20Saint%20Laurent%20Libre.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+                </div>
               </div>
+              <span class="card__sheen" aria-hidden="true"></span>
             </div>
-          </div>
-        </article>
-        <article class="card" data-g="ella" data-reveal="up">
-          <div class="card__inner" data-tilt>
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1572533177115-5bea803c0f49?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1572533177115-5bea803c0f49?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1572533177115-5bea803c0f49?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 900px) 50vw, (max-width: 1100px) 33vw, 300px" alt="Dos frascos de Dior J&#x27;adore junto a una caja de regalo" loading="lazy" style="object-position: 15% center">
-              <span class="card__badge"><i class="star-glyph" aria-hidden="true"></i>Selección privada</span>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Ella · Dior</span>
-              <h3 class="card__name">J&#x27;adore</h3>
-              <p class="card__notes">Floral blanco · jazmín e ylang-ylang</p>
-              <div class="card__foot">
-                <span class="card__price">₡[PRECIO]</span>
-                <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Dior%20J%27adore.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+          </article>
+          <article class="card" data-g="el" data-reveal="up">
+            <div class="card__inner" data-tilt>
+              <div class="card__stage">
+                <div class="card__media"><img src="https://images.unsplash.com/photo-1624798956425-ef88fc12b540?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1624798956425-ef88fc12b540?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1624798956425-ef88fc12b540?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 560px) 62vw, (max-width: 1100px) 32vw, 280px" alt="Versace Eros junto a una rosa" loading="lazy" style="object-position: 45% center"></div>
               </div>
-            </div>
-          </div>
-        </article>
-        <article class="card" data-g="el" data-reveal="up">
-          <div class="card__inner" data-tilt>
-            <div class="card__media">
-              <img src="https://images.unsplash.com/photo-1681935703733-5e9df028a318?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1681935703733-5e9df028a318?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1681935703733-5e9df028a318?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 900px) 50vw, (max-width: 1100px) 33vw, 300px" alt="Frasco de Jean Paul Gaultier en forma de torso" loading="lazy" style="object-position: center">
-              <span class="card__badge"><i class="star-glyph" aria-hidden="true"></i>Selección privada</span>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Él · Jean Paul Gaultier</span>
-              <h3 class="card__name">Le Male y Le Beau</h3>
-              <p class="card__notes">Consulta las versiones disponibles</p>
-              <div class="card__foot">
-                <span class="card__price">₡[PRECIO]</span>
-                <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Jean%20Paul%20Gaultier%20Le%20Male%20y%20Le%20Beau.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+              <div class="card__body">
+                <span class="card__tag">Él · Versace</span>
+                <h3 class="card__name">Eros</h3>
+                <p class="card__notes">Aromático · menta, manzana verde y vainilla</p>
+                <div class="card__foot">
+                  <span class="card__price">₡[PRECIO]</span>
+                  <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Versace%20Eros.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+                </div>
               </div>
+              <span class="card__sheen" aria-hidden="true"></span>
             </div>
-          </div>
-        </article>
+          </article>
+          <article class="card" data-g="ella" data-reveal="up">
+            <div class="card__inner" data-tilt>
+              <div class="card__stage">
+                <div class="card__media"><img src="https://images.unsplash.com/photo-1762518883925-cb26fdeb51cb?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1762518883925-cb26fdeb51cb?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1762518883925-cb26fdeb51cb?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 560px) 62vw, (max-width: 1100px) 32vw, 280px" alt="Miss Dior Eau de Parfum sobre una mesa" loading="lazy" style="object-position: 47% center"></div>
+              </div>
+              <div class="card__body">
+                <span class="card__tag">Ella · Dior</span>
+                <h3 class="card__name">Miss Dior</h3>
+                <p class="card__notes">Floral · rosa y notas frescas</p>
+                <div class="card__foot">
+                  <span class="card__price">₡[PRECIO]</span>
+                  <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Dior%20Miss%20Dior.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+                </div>
+              </div>
+              <span class="card__sheen" aria-hidden="true"></span>
+            </div>
+          </article>
+          <article class="card" data-g="el" data-reveal="up">
+            <div class="card__inner" data-tilt>
+              <div class="card__stage">
+                <div class="card__media"><img src="https://images.unsplash.com/photo-1761845047498-56827f416735?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1761845047498-56827f416735?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1761845047498-56827f416735?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 560px) 62vw, (max-width: 1100px) 32vw, 280px" alt="YSL MYSLF entre piedras" loading="lazy" style="object-position: 53% center"></div>
+              </div>
+              <div class="card__body">
+                <span class="card__tag">Él · Yves Saint Laurent</span>
+                <h3 class="card__name">MYSLF</h3>
+                <p class="card__notes">Floral amaderado · azahar y maderas</p>
+                <div class="card__foot">
+                  <span class="card__price">₡[PRECIO]</span>
+                  <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Yves%20Saint%20Laurent%20MYSLF.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+                </div>
+              </div>
+              <span class="card__sheen" aria-hidden="true"></span>
+            </div>
+          </article>
+          <article class="card" data-g="ella" data-reveal="up">
+            <div class="card__inner" data-tilt>
+              <div class="card__stage">
+                <div class="card__media"><img src="https://images.unsplash.com/photo-1572533177115-5bea803c0f49?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1572533177115-5bea803c0f49?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1572533177115-5bea803c0f49?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 560px) 62vw, (max-width: 1100px) 32vw, 280px" alt="Dos frascos de Dior J&#x27;adore junto a una caja de regalo" loading="lazy" style="object-position: 15% center"></div>
+              </div>
+              <div class="card__body">
+                <span class="card__tag">Ella · Dior</span>
+                <h3 class="card__name">J&#x27;adore</h3>
+                <p class="card__notes">Floral blanco · jazmín e ylang-ylang</p>
+                <div class="card__foot">
+                  <span class="card__price">₡[PRECIO]</span>
+                  <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Dior%20J%27adore.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+                </div>
+              </div>
+              <span class="card__sheen" aria-hidden="true"></span>
+            </div>
+          </article>
+          <article class="card" data-g="el" data-reveal="up">
+            <div class="card__inner" data-tilt>
+              <div class="card__stage">
+                <div class="card__media"><img src="https://images.unsplash.com/photo-1681935703733-5e9df028a318?auto=format&amp;fit=crop&amp;w=600&amp;q=80" srcset="https://images.unsplash.com/photo-1681935703733-5e9df028a318?auto=format&amp;fit=crop&amp;w=400&amp;q=80 400w, https://images.unsplash.com/photo-1681935703733-5e9df028a318?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w" sizes="(max-width: 560px) 62vw, (max-width: 1100px) 32vw, 280px" alt="Frasco de Jean Paul Gaultier en forma de torso" loading="lazy" style="object-position: center"></div>
+              </div>
+              <div class="card__body">
+                <span class="card__tag">Él · Jean Paul Gaultier</span>
+                <h3 class="card__name">Le Male y Le Beau</h3>
+                <p class="card__notes">Consulta las versiones disponibles</p>
+                <div class="card__foot">
+                  <span class="card__price">₡[PRECIO]</span>
+                  <a class="btn btn--line btn--sm" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20Jean%20Paul%20Gaultier%20Le%20Male%20y%20Le%20Beau.%20%C2%BFPrecio%20y%20presentaciones%3F" target="_blank" rel="noopener">Lo quiero</a>
+                </div>
+              </div>
+              <span class="card__sheen" aria-hidden="true"></span>
+            </div>
+          </article>
         </div>
-        <p class="more" data-reveal="fade">¿Buscas otra fragancia? <a href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20busco%20una%20fragancia%20en%20espec%C3%ADfico." target="_blank" rel="noopener">Escríbenos y la buscamos por ti.</a></p>
+        <div class="favs__foot">
+          <div class="rail__bar">
+            <button class="rail__btn" type="button" data-rail-prev aria-controls="favs-rail" aria-label="Ver fragancias anteriores"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+            <span class="rail__progress" aria-hidden="true"><span class="rail__thumb" data-rail-thumb></span></span>
+            <button class="rail__btn" type="button" data-rail-next aria-controls="favs-rail" aria-label="Ver más fragancias"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+          </div>
+          <p class="more">¿Buscas otra fragancia? <a href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20busco%20una%20fragancia%20en%20espec%C3%ADfico." target="_blank" rel="noopener">Escríbenos y la buscamos por ti.</a></p>
+        </div>
       </div>
     </section>
 
-    <div class="thumbs" role="group" aria-label="Fotos de la colección">
-      <div class="thumbs__track" data-marquee>
-        <img src="https://images.unsplash.com/photo-1708733145706-82da0d0596e9?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Chanel Coco Mademoiselle" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1747916148863-7164d8920b57?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Dior Sauvage" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1734779755003-aac30bc986eb?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Yves Saint Laurent Libre" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1624798956425-ef88fc12b540?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Versace Eros" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1762518883925-cb26fdeb51cb?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Dior Miss Dior" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1761845047498-56827f416735?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Yves Saint Laurent MYSLF" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1572533177115-5bea803c0f49?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Dior J&#x27;adore" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1681935703733-5e9df028a318?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Jean Paul Gaultier Le Male y Le Beau" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1708733145706-82da0d0596e9?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" aria-hidden="true" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1747916148863-7164d8920b57?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" aria-hidden="true" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1734779755003-aac30bc986eb?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" aria-hidden="true" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1624798956425-ef88fc12b540?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" aria-hidden="true" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1762518883925-cb26fdeb51cb?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" aria-hidden="true" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1761845047498-56827f416735?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" aria-hidden="true" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1572533177115-5bea803c0f49?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" aria-hidden="true" loading="lazy">
-        <img src="https://images.unsplash.com/photo-1681935703733-5e9df028a318?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" aria-hidden="true" loading="lazy">
-      </div>
-    </div>
-
-    <!-- ============ HISTORIAS ============ -->
-    <section class="section" id="historias">
+    <!-- ============ HISTORIAS (mismo estilo, versión compacta) ============ -->
+    <section class="section section--stories" id="historias" aria-labelledby="historias-title">
       <div class="container">
         <div class="section__intro section__intro--stack">
           <p class="eyebrow" data-reveal="fade">Cada aroma cuenta una historia</p>
-          <h2 class="h2" data-split="words">¿Cuál es la tuya?</h2>
+          <h2 class="h2" id="historias-title" data-split="words">¿Cuál es la tuya?</h2>
         </div>
         <div class="stories">
           <article class="story">
@@ -340,7 +332,7 @@
               <p class="story__tag" data-reveal="fade"><span class="story__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3.2 4 5.5 7.1 5.5 10a5.5 5.5 0 0 1-11 0c0-2.9 2.3-6 5.5-10z"/><path d="M9.3 14.4a2.9 2.9 0 0 0 2.7 2.5"/></svg></span><span class="story__label">Fresco · Aromático</span></p>
               <h3 class="story__title" data-split="words">La frescura que te acompaña todo el día.</h3>
               <p class="lead" data-reveal="up">Aromas limpios y aromáticos como Dior Sauvage o Versace Eros, para la oficina, el gimnasio o la noche.</p>
-              <a class="link-arrow" data-reveal="up" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20busco%20un%20perfume%20fresco%20para%20el%20d%C3%ADa." target="_blank" rel="noopener">Busco algo fresco →</a>
+              <a class="link-arrow" data-reveal="up" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20busco%20un%20perfume%20fresco%20para%20el%20d%C3%ADa." target="_blank" rel="noopener">Quiero algo fresco →</a>
             </div>
           </article>
           <article class="story story--rev">
@@ -351,7 +343,7 @@
               <p class="story__tag" data-reveal="fade"><span class="story__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.1"/><path d="M12 9.9C10.3 7.7 10.7 4.6 12 3.5c1.3 1.1 1.7 4.2 0 6.4zM14.1 12c2.2-1.7 5.3-1.3 6.4 0-1.1 1.3-4.2 1.7-6.4 0zM12 14.1c1.7 2.2 1.3 5.3 0 6.4-1.3-1.1-1.7-4.2 0-6.4zM9.9 12c-2.2 1.7-5.3 1.3-6.4 0 1.1-1.3 4.2-1.7 6.4 0z"/></svg></span><span class="story__label">Floral · Romántico</span></p>
               <h3 class="story__title" data-split="words">El floral que se queda en la memoria.</h3>
               <p class="lead" data-reveal="up">Miss Dior, J'adore, YSL Libre: elegantes, románticos y perfectos para regalar.</p>
-              <a class="link-arrow" data-reveal="up" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20busco%20un%20perfume%20floral." target="_blank" rel="noopener">Busco algo floral →</a>
+              <a class="link-arrow" data-reveal="up" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20busco%20un%20perfume%20floral." target="_blank" rel="noopener">Quiero algo floral →</a>
             </div>
           </article>
           <article class="story">
@@ -362,71 +354,55 @@
               <p class="story__tag" data-reveal="fade"><span class="story__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.5h11l3.5 5-9 10.5-9-10.5z"/><path d="M3 9.5h18M9.5 4.5 8 9.5l4 10.5 4-10.5-1.5-5"/></svg></span><span class="story__label">Nicho · Exclusivo</span></p>
               <h3 class="story__title" data-split="words">El nicho, para quien quiere ser único.</h3>
               <p class="lead" data-reveal="up">Casas de perfumería de nicho y ediciones que no vas a encontrar en cualquier vitrina.</p>
-              <a class="link-arrow" data-reveal="up" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20conocer%20sus%20perfumes%20de%20nicho." target="_blank" rel="noopener">Quiero ver nicho →</a>
+              <a class="link-arrow" data-reveal="up" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20conocer%20sus%20perfumes%20de%20nicho." target="_blank" rel="noopener">Quiero algo de nicho →</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ EXPERIENCIA SOLMONT / ATENCIÓN VIP ============ -->
+    <!-- ============ ASESORÍA PERSONALIZADA + CÓMO COMPRAR ============ -->
     <section class="section experience" id="experiencia" aria-labelledby="experiencia-titulo">
-      <img class="experience__mono" src="assets/img/logo/solmont-monogram.svg" alt="" aria-hidden="true" loading="lazy" data-parallax="-0.1">
-      <div class="container experience__grid">
-        <div class="experience__intro">
-          <p class="vip-badge" data-reveal="fade"><i class="star-glyph" aria-hidden="true"></i>Experiencia Solmont</p>
-          <h2 class="h2" id="experiencia-titulo" data-split="words">Tu asesor de fragancias, a un mensaje de distancia.</h2>
-          <p class="lead" data-reveal="up">En Solmont te atendemos de forma personal por WhatsApp. Te ayudamos a elegir tu próximo perfume o el regalo ideal, siempre con fragancias 100% originales.</p>
-          <div class="experience__cta" data-reveal="up" data-delay="150">
-            <a class="btn btn--gold" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20personalizada%20para%20elegir%20un%20perfume%20o%20un%20regalo." target="_blank" rel="noopener" data-magnetic>Pedir asesoría VIP por WhatsApp</a>
+      <img class="experience__mono" src="assets/img/logo/solmont-monogram.svg" alt="" aria-hidden="true" loading="lazy" data-parallax="-0.08">
+      <div class="container">
+        <div class="experience__grid">
+          <div class="experience__intro">
+            <p class="badge" data-reveal="fade"><i class="star-glyph" aria-hidden="true"></i>Asesoría personalizada</p>
+            <h2 class="h2" id="experiencia-titulo" data-split="words">Tu asesor de fragancias, a un mensaje de distancia.</h2>
+            <p class="lead" data-reveal="up">Te atendemos de forma personal por WhatsApp para elegir tu próximo perfume o el regalo ideal.</p>
+            <div class="experience__cta" data-reveal="up" data-delay="150">
+              <a class="btn btn--gold" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20personalizada%20para%20elegir%20un%20perfume%20o%20un%20regalo." target="_blank" rel="noopener" data-magnetic>Pedir asesoría por WhatsApp</a>
+            </div>
           </div>
+          <!-- Ficha técnica: un solo panel dorado 2×2 con filetes en cruz y estrella central -->
+          <div class="spec spec--perks" data-reveal="up" data-delay="120">
+            <span class="spec__star" aria-hidden="true"></span>
+            <ul class="spec__list">
+              <li class="spec__item"><span class="spec__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg></span><div class="spec__text"><h3 class="spec__title">100% originales</h3><p>Solo fragancias originales, sin imitaciones.</p></div></li>
+              <li class="spec__item"><span class="spec__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="12" height="12" rx="2"/><path d="M9 9V6h6v3M10 3h4v3h-4z"/></svg></span><div class="spec__text"><h3 class="spec__title">Diseñador y nicho</h3><p>De los grandes clásicos a casas de nicho.</p></div></li>
+              <li class="spec__item"><span class="spec__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg></span><div class="spec__text"><h3 class="spec__title">Asesoría por WhatsApp</h3><p>Te recomendamos según tus gustos y la ocasión.</p></div></li>
+              <li class="spec__item"><span class="spec__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><div class="spec__text"><h3 class="spec__title">Envíos a todo Costa Rica</h3><p>Recibe tu perfume donde estés.</p></div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="buy" id="comprar">
+          <div class="buy__head">
+            <p class="eyebrow eyebrow--center" data-reveal="fade">Cómo comprar</p>
+            <h2 class="buy__title" data-split="words">Tu próximo perfume, directo a tu casa.</h2>
+          </div>
+          <div class="spec spec--steps" data-reveal="up" data-delay="100">
+            <ul class="spec__list">
+              <li class="spec__item"><span class="spec__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11.1 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.8 11.6h.01M12 11.6h.01M15.2 11.6h.01" stroke-width="2"/></svg></span><div class="spec__text"><h3 class="spec__title">Escríbenos</h3><p>Cuéntanos por WhatsApp qué aromas te gustan o qué fragancia buscas.</p></div></li>
+              <li class="spec__item"><span class="spec__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 5.2 5.2 1.9-5.2 1.9L12 17.7l-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="M18.5 15.6l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span><div class="spec__text"><h3 class="spec__title">Te asesoramos</h3><p>Atención personalizada para elegir tu aroma o el regalo perfecto.</p></div></li>
+              <li class="spec__item"><span class="spec__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10.5" rx="1"/><path d="M3 9.5h18M12 9.5V20M12 9.5c-1.4-3.3-5.4-3.9-5.4-1.5 0 1.2 2.2 1.5 5.4 1.5zm0 0c1.4-3.3 5.4-3.9 5.4-1.5 0 1.2-2.2 1.5-5.4 1.5z"/></svg></span><div class="spec__text"><h3 class="spec__title">Lo recibes en casa</h3><p>Enviamos a todo Costa Rica. [Costo y tiempo de envío por confirmar]</p></div></li>
+            </ul>
+          </div>
+          <p class="pay" data-reveal="fade">Métodos de pago: <span>[SINPE Móvil / transferencia / tarjeta — por confirmar]</span></p>
           <p class="experience__sign" data-split="words">Tu esencia. Tu elección. Tu momento.</p>
         </div>
-        <ul class="perks" data-stagger="120">
-          <li class="perk" data-reveal="up">
-            <span class="perk__icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3A26D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg></span>
-            <h3 class="perk__title">100% originales</h3>
-            <p>Trabajamos solo fragancias originales, de casas de diseñador y de nicho.</p>
-          </li>
-          <li class="perk" data-reveal="up">
-            <span class="perk__icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3A26D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="12" height="12" rx="2"/><path d="M9 9V6h6v3M10 3h4v3h-4z"/></svg></span>
-            <h3 class="perk__title">Diseñador y nicho</h3>
-            <p>De los clásicos que todos preguntan a casas de nicho para quien busca un aroma único.</p>
-          </li>
-          <li class="perk" data-reveal="up">
-            <span class="perk__icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3A26D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg></span>
-            <h3 class="perk__title">Atención VIP por WhatsApp</h3>
-            <p>Te recomendamos según tus gustos, la ocasión y tu presupuesto, ya sea para ti o para regalar.</p>
-          </li>
-          <li class="perk" data-reveal="up">
-            <span class="perk__icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C3A26D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
-            <h3 class="perk__title">Envíos a todo Costa Rica</h3>
-            <p>Recibe tu perfume donde estés. [Costo y tiempo de envío por confirmar]</p>
-          </li>
-        </ul>
       </div>
     </section>
-
-    <!-- ============ CÓMO COMPRAR ============ -->
-    <section class="section section--alt" id="comprar">
-      <div class="container">
-        <div class="section__intro section__intro--center">
-          <p class="eyebrow eyebrow--center" data-reveal="fade">Cómo comprar</p>
-          <h2 class="h2" data-split="words">Tu próximo perfume, en tres pasos.</h2>
-        </div>
-        <div class="steps-wrap">
-          <svg class="steps-line" aria-hidden="true" focusable="false" viewBox="0 0 1200 40" preserveAspectRatio="none"><path data-draw d="M100,20 C400,-10 800,50 1100,20" fill="none" stroke="#C3A26D" stroke-width="1.2"/></svg>
-          <ul class="steps" data-stagger="160">
-            <li class="step" data-reveal="up"><span class="step__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11.1 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.8 11.6h.01M12 11.6h.01M15.2 11.6h.01" stroke-width="2"/></svg></span><h3 class="step__title">Escríbenos</h3><p>Cuéntanos por WhatsApp qué aromas te gustan o qué fragancia buscas.</p></li>
-            <li class="step" data-reveal="up"><span class="step__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 5.2 5.2 1.9-5.2 1.9L12 17.7l-1.9-5.2-5.2-1.9 5.2-1.9z"/><path d="M18.5 15.6l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span><h3 class="step__title">Te asesoramos</h3><p>Atención personalizada para elegir tu aroma o el regalo perfecto.</p></li>
-            <li class="step" data-reveal="up"><span class="step__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9.5" width="16" height="10.5" rx="1"/><path d="M3 9.5h18M12 9.5V20M12 9.5c-1.4-3.3-5.4-3.9-5.4-1.5 0 1.2 2.2 1.5 5.4 1.5zm0 0c1.4-3.3 5.4-3.9 5.4-1.5 0 1.2-2.2 1.5-5.4 1.5z"/></svg></span><h3 class="step__title">Lo recibes en casa</h3><p>Enviamos a todo Costa Rica. [Costo y tiempo de envío por confirmar]</p></li>
-          </ul>
-        </div>
-        <p class="pay" data-reveal="fade">Métodos de pago: <span>[SINPE Móvil / transferencia / tarjeta — por confirmar]</span></p>
-      </div>
-    </section>
-
-
   </main>
 
   <!-- ============ CONTACTO ============ -->
@@ -455,8 +431,8 @@
   </footer>
 
   <a class="wa-float" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20perfume." target="_blank" rel="noopener" aria-label="Escribir a Solmont por WhatsApp" data-magnetic><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
-  <div class="wa-bar"><a class="btn btn--gold" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20perfume." target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> Pedir por WhatsApp</a></div>
+  <div class="wa-bar"><a class="btn btn--gold" href="https://wa.me/50672611504?text=Hola%20Solmont%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20perfume." target="_blank" rel="noopener"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg> Pedir asesoría por WhatsApp</a></div>
 
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 40 500 860" width="500" height="860" aria-hidden="true">
+<defs>
+<clipPath id="frs-sh-clip">
+<polygon points="112,312 124,300 476,300 488,312 488,792 476,804 124,804 112,792"/>
+<rect x="236" y="61" width="128" height="192"/>
+<rect x="252" y="246" width="96" height="38"/>
+</clipPath>
+<linearGradient id="frs-sh-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6E0" stop-opacity="0"/><stop offset=".5" stop-color="#FFF6E0" stop-opacity=".22"/><stop offset="1" stop-color="#FFF6E0" stop-opacity="0"/></linearGradient>
+<linearGradient id="frs-sh-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF0" stop-opacity="0"/><stop offset=".15" stop-color="#FFFBF0" stop-opacity=".95"/><stop offset=".7" stop-color="#FFF3D4" stop-opacity=".55"/><stop offset="1" stop-color="#FFF3D4" stop-opacity="0"/></linearGradient>
+<linearGradient id="frs-sh-silk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3E3BC" stop-opacity="0"/><stop offset=".45" stop-color="#FFF4DC" stop-opacity=".55"/><stop offset="1" stop-color="#F3E3BC" stop-opacity="0"/></linearGradient>
+<filter id="frs-sh-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
+<filter id="frs-sh-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g clip-path="url(#frs-sh-clip)">
+<!-- cap speculars -->
+<rect x="268.64" y="70" width="5" height="176" fill="url(#frs-sh-v)" filter="url(#frs-sh-blur)"/>
+<rect x="341.6" y="70" width="3" height="176" fill="url(#frs-sh-v)" opacity=".8" filter="url(#frs-sh-blur)"/>
+<rect x="279.84" y="246" width="3" height="38" fill="#FFF8E6" opacity=".45" filter="url(#frs-sh-blur)"/>
+<!-- edge glints -->
+<rect x="475.6" y="312" width="3" height="277.20000000000005" fill="url(#frs-sh-v)" filter="url(#frs-sh-blur)"/>
+<rect x="164" y="301" width="292" height="3" fill="url(#frs-sh-band)" filter="url(#frs-sh-blur)"/>
+<!-- diagonal glare band across the glass -->
+<polygon points="142,320 252,320 172,784 62,784" fill="url(#frs-sh-band)" filter="url(#frs-sh-soft)"/>
+<!-- silk light reflection on the glass -->
+<path d="M122,412 C222,342 338,438 478,346" fill="none" stroke="url(#frs-sh-silk)" stroke-width="2.2" filter="url(#frs-sh-blur)"/>
+<path d="M122,422 C222,354 338,450 478,358" fill="none" stroke="url(#frs-sh-silk)" stroke-width="10" opacity=".25" filter="url(#frs-sh-soft)"/>
+</g>
+</svg>

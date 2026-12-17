@@ -7,12 +7,12 @@ Concepto **"Seda dorada en movimiento"**, desarrollado por JC Analytics.
 
 ## Qué incluye
 
-- Estética luxury / VIP: negro obsidiana, dorado champán, bordes finos, textura de grano y paneles de vidrio.
+- Estética luxury: negro obsidiana, dorado champán, bordes finos, textura de grano y paneles de vidrio.
 - Logo vectorial (SVG) redibujado del logo original de la marca, legible en el encabezado y en celular.
-- Portada animada: SOLMONT en dorado con destello, líneas de seda, polvo dorado (canvas) y parallax con el cursor.
+- Portada de una sola pantalla con el frasco Solmont (SVG) al centro: halo dorado, destello de luz, SOLMONT grabado de fondo, líneas de seda, polvo dorado (canvas), parallax con el cursor y las garantías en una línea.
 - Animaciones en toda la página: pantalla de carga, títulos que aparecen palabra por palabra, revelado de fotos con cortina dorada, parallax al hacer scroll, tarjetas con inclinación 3D, botones magnéticos, cursor dorado y barra de progreso.
-- **Favoritos** con filtro *Todos / Para ella / Para él*; cada producto abre WhatsApp con un mensaje ya escrito.
-- Historias, sección **Experiencia Solmont / Atención VIP**, **Cómo comprar**, testimonio con sello giratorio y contacto.
+- **Favoritos** en una vitrina deslizable (flechas y barra de avance) con filtro *Todos / Para ella / Para él*; tarjetas tipo estuche con filete dorado; cada producto abre WhatsApp con un mensaje ya escrito.
+- Historias (versión compacta), **Asesoría personalizada** con ficha dorada, **Cómo comprar** y contacto.
 - Sello "Elaborado por JC Analytics" en el pie (abre el WhatsApp de JC Analytics).
 - Todos los enlaces llevan solo a WhatsApp, correo o Facebook de la marca.
 - Encabezado fijo de vidrio con menú para celular, botón flotante de WhatsApp y barra fija en celular.
