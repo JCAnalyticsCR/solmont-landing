@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Solmont Fragancias — capa de movimiento (js/motion.js + js/main.js)
+   Regla de oro: TODO estado oculto inicial vive bajo html.motion-ready.
+   Sin JS (o si motion.js falla) el contenido se ve completo y quieto.
+   Propiedades usadas para no chocar entre sí:
+     - revelados: opacity / translate / scale / filter / clip-path
+     - parallax y profundidad: translate (en línea, desde JS)
+     - tilt y magnetismo: transform (en línea, desde JS)
+   ========================================================================== */
+
+:root {
+  --m-ease: cubic-bezier(.16, 1, .3, 1);
+  --m-ease-io: cubic-bezier(.76, 0, .24, 1);
+  --m-dur: 1.2s;
+}
+
+/* ---------- Revelado al entrar en pantalla [data-reveal] ---------- */
+.motion-ready [data-reveal]:not(.is-done) {
+  transition:
+    opacity calc(var(--m-dur) * .85) var(--m-ease),
+    translate var(--m-dur) var(--m-ease),
+    scale var(--m-dur) var(--m-ease),
+    filter var(--m-dur) var(--m-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready [data-reveal]:not(.is-revealed) { opacity: 0; }
+.motion-ready [data-reveal="up"]:not(.is-revealed)    { translate: 0 46px; }
+.motion-ready [data-reveal="down"]:not(.is-revealed)  { translate: 0 -46px; }
+.motion-ready [data-reveal="left"]:not(.is-revealed)  { translate: -64px 0; }
+.motion-ready [data-reveal="right"]:not(.is-revealed) { translate: 64px 0; }
+.motion-ready [data-reveal="scale"]:not(.is-revealed) { scale: .9; }
+.motion-ready [data-reveal="blur"]:not(.is-revealed)  { filter: blur(14px); translate: 0 14px; }
+
+/* Cortina sobre imágenes: el marco se ve (la cortina lo tapa), la imagen respira de 1.15 a 1 */
+.motion-ready [data-reveal="mask"]:not(.is-revealed) { opacity: 1; }
+.motion-ready [data-reveal="mask"] img,
+.motion-ready img[data-reveal="mask"] {
+  transition: scale 1.9s var(--m-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready [data-reveal="mask"]:not(.is-revealed) img,
+.motion-ready img[data-reveal="mask"]:not(.is-revealed) { scale: 1.15; }
+
+.m-mask {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  border-radius: inherit; overflow: hidden;
+}
+.m-mask__veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, #0A0908 0%, #12100C 60%, #0A0908 100%);
+  -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0);
+  transition: -webkit-clip-path 1.35s var(--m-ease-io), clip-path 1.35s var(--m-ease-io);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.m-mask__edge {
+  position: absolute; inset: 0;
+  transition: transform 1.35s var(--m-ease-io), opacity .35s ease;
+  transition-delay: var(--reveal-delay, 0ms), calc(var(--reveal-delay, 0ms) + 1.05s);
+}
+.m-mask__edge::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px;
+  background: linear-gradient(180deg, transparent, #F3E2B4 18%, #D5AF66 50%, #F3E2B4 82%, transparent);
+  box-shadow: 0 0 18px 2px rgba(213, 175, 102, .55);
+}
+.m-mask.is-open .m-mask__veil { -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0 0 0 100%); }
+.m-mask.is-open .m-mask__edge { transform: translateX(100%); opacity: 0; }
+
+/* ---------- Texto dividido [data-split] ---------- */
+/* Sin márgenes ni rellenos: el destello ::after de SOLMONT depende del mismo avance de letras */
+.m-word, .m-piece { display: inline-block; margin: 0; padding: 0; }
+.m-word { white-space: nowrap; }
+/* Copia accesible del texto dividido (las piezas llevan aria-hidden) */
+.m-sr {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap;
+}
+.motion-ready [data-split] .m-piece {
+  transition:
+    opacity .9s var(--m-ease),
+    translate 1.15s var(--m-ease),
+    filter 1s var(--m-ease);
+  transition-delay: calc(var(--split-delay, 0ms) + var(--i, 0) * var(--split-step, 60ms));
+}
+.motion-ready [data-split]:not(.is-split-in) .m-piece {
+  opacity: 0; translate: 0 .42em; filter: blur(10px);
+}
+.motion-ready [data-split="chars"]:not(.is-split-in) .m-piece { translate: 0 .3em; filter: blur(14px); }
+
+/* ---------- Trazos que se dibujan [data-draw] ---------- */
+.motion-ready .m-drawing {
+  transition: stroke-dashoffset var(--draw-dur, 1.6s) var(--m-ease-io);
+  transition-delay: var(--draw-delay, 0ms);
+}
+
+/* ---------- Tilt con reflejo dorado [data-tilt] ---------- */
+.m-glare {
+  position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  border-radius: inherit; overflow: hidden;
+  opacity: 0; transition: opacity .6s var(--m-ease);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 244, 214, .30) 0%, rgba(213, 175, 102, .14) 26%, rgba(213, 175, 102, 0) 58%);
+  mix-blend-mode: soft-light;
+}
+.m-glare.is-on { opacity: 1; }
+
+/* ---------- Barra de progreso de lectura ---------- */
+.m-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9992; height: 2px; pointer-events: none;
+  background: rgba(195, 162, 109, .06);
+}
+.m-progress__bar {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, #8A6A3A 0%, #D5AF66 40%, #F3E2B4 70%, #C3A26D 100%);
+  box-shadow: 0 0 10px rgba(213, 175, 102, .55);
+  transform-origin: 0 50%; transform: scaleX(0);
+}
+
+/* ---------- Precarga (una vez por sesión) ---------- */
+/* Tapa instantánea mientras se arma la precarga; se apaga sola a los 3s aunque JS falle */
+html.m-intro::before {
+  content: ""; position: fixed; inset: 0; z-index: 9994; pointer-events: none;
+  background: #070605;
+  animation: m-failsafe-out .4s ease 3s forwards;
+}
+html.m-intro.m-intro-live::before { display: none; }
+.m-preloader {
+  position: fixed; inset: 0; z-index: 9995; pointer-events: none;
+  display: grid; place-items: center;
+  background: radial-gradient(70% 55% at 50% 45%, #15120D 0%, #070605 70%);
+  transition: transform 1s var(--m-ease-io);
+  /* Seguro: si JS muere, desaparece sola */
+  animation: m-failsafe-out .5s ease 4.2s forwards;
+}
+.m-preloader::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, #D5AF66 30%, #F3E2B4 50%, #D5AF66 70%, transparent);
+  box-shadow: 0 0 16px rgba(213, 175, 102, .6);
+  opacity: 0; transition: opacity .3s ease;
+}
+.m-preloader__inner {
+  display: flex; flex-direction: column; align-items: center; gap: 26px;
+  transition: opacity .55s var(--m-ease), transform .9s var(--m-ease), filter .55s var(--m-ease);
+}
+.m-preloader__logo {
+  display: block; width: clamp(84px, 11vw, 120px); height: auto;
+  animation: m-pre-logo 1.1s var(--m-ease) both;
+}
+.m-preloader__line {
+  position: relative; display: block; width: clamp(140px, 18vw, 200px); height: 1px; overflow: hidden;
+  background: rgba(195, 162, 109, .18);
+}
+.m-preloader__line > span {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, #8A6A3A, #D5AF66 45%, #F3E2B4 75%, #C3A26D);
+  transform-origin: 0 50%; transform: scaleX(0);
+  animation: m-pre-line 1.15s var(--m-ease-io) .1s forwards;
+}
+.m-preloader__word {
+  font-family: 'Jost', system-ui, sans-serif; font-weight: 400; font-size: 11px; line-height: 1;
+  letter-spacing: .62em; padding-left: .62em; color: #C3A26D; text-transform: uppercase;
+  animation: m-pre-word 1.2s var(--m-ease) .15s both;
+}
+.m-preloader.is-leaving { transform: translateY(-100%); }
+.m-preloader.is-leaving::after { opacity: 1; }
+.m-preloader.is-leaving .m-preloader__inner { opacity: 0; transform: translateY(-40px) scale(1.04); filter: blur(4px); }
+
+@keyframes m-pre-logo { from { opacity: 0; transform: scale(.9); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes m-pre-line { to { transform: scaleX(1); } }
+@keyframes m-pre-word { from { opacity: 0; letter-spacing: .9em; } to { opacity: 1; } }
+@keyframes m-failsafe-out { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Cursor personalizado (escritorio con mouse) ---------- */
+.m-cursor, .m-cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity .35s ease;
+}
+.has-cursor .m-cursor, .has-cursor .m-cursor-ring { opacity: 1; }
+.m-cursor__dot {
+  display: block; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+  background: #E6CB95; box-shadow: 0 0 10px rgba(230, 203, 149, .7);
+  transition: transform .35s var(--m-ease), opacity .3s ease;
+}
+.m-cursor-ring__circle {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+  border: 1px solid rgba(195, 162, 109, .55);
+  transition: transform .5s var(--m-ease), background-color .4s ease, border-color .4s ease, opacity .3s ease;
+}
+.m-cursor-ring.is-hover .m-cursor-ring__circle {
+  transform: scale(1.7); border-color: rgba(230, 203, 149, .9); background-color: rgba(195, 162, 109, .08);
+}
+.m-cursor.is-hover .m-cursor__dot { transform: scale(0); }
+.m-cursor-ring.is-down .m-cursor-ring__circle { transform: scale(.8); }
+.m-cursor-ring.is-hover.is-down .m-cursor-ring__circle { transform: scale(1.45); }
+.m-cursor.is-hidden .m-cursor__dot, .m-cursor-ring.is-hidden .m-cursor-ring__circle { opacity: 0; }
+/* Cursor nativo oculto solo sobre contenido; en enlaces, botones y campos se mantiene visible */
+html.has-cursor, html.has-cursor body { cursor: none; }
+html.has-cursor :is(a, button, summary, label, select, [role="button"]) { cursor: pointer; }
+html.has-cursor :is(input, textarea, [contenteditable="true"]) { cursor: text; }
+
+/* ---------- Onda al hacer clic en botones ---------- */
+.m-ripple {
+  position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 228, .55) 0%, rgba(243, 226, 180, .22) 45%, rgba(243, 226, 180, 0) 70%);
+  transform: scale(0);
+  animation: m-ripple .75s var(--m-ease) forwards;
+}
+@keyframes m-ripple { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- Menú móvil: salida animada (la entrada la define styles.css) ---------- */
+.mobile-menu.is-closing { animation: m-menu-out .42s var(--m-ease-io) forwards !important; pointer-events: none; }
+@keyframes m-menu-out { from { opacity: 1; } to { opacity: 0; transform: translateY(-12px); } }
+
+/* ---------- Filtro de favoritos animado (js/main.js) ---------- */
+.card.is-filter-out {
+  opacity: 0; scale: .94; filter: blur(4px);
+  transition: opacity .32s ease, scale .32s ease, filter .32s ease;
+}
+.card.is-filter-in { opacity: 0; scale: .96; translate: 0 22px; }
+.card.is-filter-anim {
+  transition: opacity .7s var(--m-ease), scale .8s var(--m-ease), translate .8s var(--m-ease), filter .6s ease;
+  transition-delay: var(--filter-delay, 0ms);
+}
+.card.is-flip { transition: translate .75s var(--m-ease); }
+
+/* ---------- Movimiento reducido: todo visible y quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal], .motion-ready [data-reveal] img,
+  .motion-ready [data-split] .m-piece {
+    opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important;
+    transition: none !important;
+  }
+  .m-mask, .m-preloader, .m-cursor, .m-cursor-ring, .m-glare, .m-ripple { display: none !important; }
+  html.m-intro::before { display: none; }
+  html.has-cursor, html.has-cursor body { cursor: auto; }
+  .mobile-menu.is-closing { animation: none !important; }
+  .card.is-filter-out, .card.is-filter-in, .card.is-filter-anim, .card.is-flip {
+    transition: none !important; opacity: 1; scale: none; translate: none; filter: none;
+  }
+}
