@@ -148,7 +148,7 @@ a:hover { color: var(--gold-light); }
 .section { padding: 112px 0; }
 .section--alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
-.section__head > div { display: flex; flex-direction: column; gap: 14px; max-width: 680px; }
+.section__head > div:first-child { display: flex; flex-direction: column; gap: 14px; max-width: 680px; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; }
 .filters button {
   min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--gold);
@@ -225,7 +225,7 @@ a:hover { color: var(--gold-light); }
 .faq details p { margin: 0 0 22px; font-size: 17px; color: var(--text-soft); }
 
 /* ---------- Contacto / pie ---------- */
-.footer { border-top: 1px solid var(--line); padding: 96px 0 40px; }
+.footer { border-top: 1px solid var(--line); padding: 96px 0 110px; }
 .footer__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
 .footer__title { margin: 0; max-width: 680px; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1.02; color: var(--text-strong); }
 .footer__title em { font-weight: 400; color: var(--gold); }
@@ -290,6 +290,7 @@ a:hover { color: var(--gold-light); }
   .hero__ctas { flex-direction: column; align-self: stretch; }
   .hero__ctas .btn { width: 100%; }
   .scroll-cue { display: none; }
+  .topbar .btn--outline .wa-num { display: none; }
   .trust__list { padding: 20px; font-size: 14px; }
   .trust__list li { flex: 1 1 150px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
