@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/styles.css?v=6">
   <link rel="stylesheet" href="css/motion.css?v=4">
   <!-- Motor de animaciones: sin defer para que el estado inicial aplique antes del primer pintado -->
   <script src="js/motion.js?v=4"></script>
@@ -141,7 +141,11 @@
           </div>
           <div class="hero__product" data-depth-x="-20" data-depth-y="-12">
             <div class="hero__float">
-              <img class="hero__bottle" src="assets/img/hero/frasco-solmont.svg" alt="Frasco Solmont Fragancias" width="500" height="860" decoding="async" fetchpriority="high">
+              <!-- Bitmap nítido (WebP 1x/2x) para Safari/iPhone; el SVG queda como respaldo -->
+              <picture class="hero__pic">
+                <source type="image/webp" srcset="assets/img/hero/frasco-solmont-600.webp 600w, assets/img/hero/frasco-solmont-1000.webp 1000w" sizes="(max-width: 760px) 260px, 380px">
+                <img class="hero__bottle" src="assets/img/hero/frasco-solmont.svg" alt="Frasco Solmont Fragancias" width="500" height="860" decoding="async" fetchpriority="high">
+              </picture>
               <img class="hero__sheen" src="assets/img/hero/frasco-solmont-sheen.svg" alt="" aria-hidden="true" width="500" height="860" decoding="async">
             </div>
           </div>
